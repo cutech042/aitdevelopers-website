@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Inquiry | AIT DEVELOPERS</title>
+    <meta name="description" content="Get your construction quotation from AIT DEVELOPERS. From plot to dream home.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta name="theme-color" content="#123B68">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <img src="assets/AIT Developers Logo.png" alt="AIT Developers Logo">
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#ceo">Leadership</a></li>
+                <li><a href="index.html#contact" class="nav-contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="section enquiry-section inquiry-page">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Construction <span>Inquiry</span></h2>
+                <p>From Plot to Dream Home. Fill in the form below to get your construction quotation.</p>
+            </div>
+
+            <!-- INQUIRY FORM -->
+
+            <div class="enquiry-card">
+
+                <form id="enquiryForm" name="construction-inquiry" method="POST" action="/"
+                      data-netlify="true" netlify-honeypot="bot-field" novalidate>
+
+                    <input type="hidden" name="form-name" value="construction-inquiry">
+                    <input type="hidden" name="submitted_at" id="submittedAt">
+                    <input type="hidden" name="estimated_cost" id="estimatedCost">
+
+                    <p class="hidden-field">
+                        <label>Do not fill this: <input name="bot-field"></label>
+                    </p>
+
+                    <div class="cform-head">
+                        <h3>Get Your Construction Quotation</h3>
+                        <p>Tell us about your project. Our team will contact you with a customized quotation.</p>
+                    </div>
+
+                    <!-- 01. PLOT DETAILS -->
+
+                    <div class="form-block">
+                        <h4 class="form-block-title">01. Plot Details</h4>
+
+                        <div class="form-stack">
+
+                            <fieldset class="radio-field" data-field="ownplot">
+                                <legend>Do you already own a plot? *</legend>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="own_plot" value="Yes, I own a plot">
+                                        <span>Yes, I own a plot</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="own_plot" value="No, AIT Developers should arrange a plot for me">
+                                        <span>No, AIT Developers should arrange a plot for me</span>
+                                    </label>
+                                </div>
+                                <small class="error-msg"></small>
+                            </fieldset>
+
+                            <fieldset class="radio-field plot-type" id="plotTypeWrap" data-field="plottype" hidden>
+                                <legend id="plotTypeLegend">Is your plot Residential or Commercial? *</legend>
+                                <div class="radio-group">
+                                    <label class="radio-option"><input type="radio" name="plot_type" value="Residential"><span>Residential</span></label>
+                                    <label class="radio-option"><input type="radio" name="plot_type" value="Commercial"><span>Commercial</span></label>
+                                </div>
+                                <small class="error-msg"></small>
+                            </fieldset>
+
+                            <div class="form-field" data-field="plotlocation">
+                                <label for="plotLocation">Plot Location *</label>
+                                <input type="text" id="plotLocation" name="plot_location"
+                                       placeholder="Enter society / area / city">
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <fieldset class="radio-field" data-field="plotsize">
+                                <legend>Plot Size *</legend>
+                                <div class="radio-group">
+                                    <label class="radio-option"><input type="radio" name="plot_size" value="5 Marla"><span>5 Marla</span></label>
+                                    <label class="radio-option"><input type="radio" name="plot_size" value="10 Marla"><span>10 Marla</span></label>
+                                    <label class="radio-option"><input type="radio" name="plot_size" value="1 Kanal"><span>1 Kanal</span></label>
+                                    <label class="radio-option"><input type="radio" name="plot_size" value="2 Kanal"><span>2 Kanal</span></label>
+                                    <label class="radio-option"><input type="radio" name="plot_size" value="Other"><span>Other</span></label>
+                                </div>
+                                <small class="error-msg"></small>
+
+                                <div class="form-field plot-other" id="plotOtherWrap" data-field="plotother" hidden>
+                                    <input type="text" id="plotOther" name="plot_size_other"
+                                           placeholder="Enter your plot size (e.g. 3 Kanal)">
+                                    <small class="error-msg"></small>
+                                </div>
+                            </fieldset>
+
+                        </div>
+                    </div>
+
+                    <!-- 02. CONSTRUCTION REQUIREMENTS -->
+
+                    <div class="form-block">
+                        <h4 class="form-block-title">02. Construction Requirements</h4>
+
+                        <div class="form-stack">
+
+                            <fieldset class="radio-field" data-field="ctype">
+                                <legend>What type of construction do you need? *</legend>
+                                <div class="radio-group">
+                                    <label class="radio-option"><input type="radio" name="construction_type" value="Single Storey"><span>Single Storey</span></label>
+                                    <label class="radio-option"><input type="radio" name="construction_type" value="Double Storey"><span>Double Storey</span></label>
+                                    <label class="radio-option"><input type="radio" name="construction_type" value="Custom / Other"><span>Custom / Other</span></label>
+                                </div>
+                                <small class="error-msg"></small>
+                            </fieldset>
+
+                            <fieldset class="radio-field" data-field="quality">
+                                <legend>Construction Quality *</legend>
+                                <div class="radio-group">
+                                    <label class="radio-option"><input type="radio" name="construction_quality" value="A+ Quality"><span>A+ Quality</span></label>
+                                    <label class="radio-option"><input type="radio" name="construction_quality" value="A Quality"><span>A Quality</span></label>
+                                </div>
+                                <small class="error-msg"></small>
+                            </fieldset>
+
+                        </div>
+                    </div>
+
+                    <!-- 03. CONTACT INFORMATION -->
+
+                    <div class="form-block">
+                        <h4 class="form-block-title">03. Contact Information</h4>
+
+                        <div class="form-grid">
+
+                            <div class="form-field" data-field="name">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Full Name" autocomplete="name">
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-field" data-field="phone">
+                                <label for="phone">Mobile / WhatsApp Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="03XX XXXXXXX" autocomplete="tel">
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-field full" data-field="email">
+                                <label for="email">Email Address (Optional)</label>
+                                <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email">
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-field full" data-field="message">
+                                <label for="message">Additional Requirements (Optional)</label>
+                                <textarea id="message" name="details" placeholder="Tell us anything else about your project..."></textarea>
+                                <small class="error-msg"></small>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- PACKAGES -->
+
+                    <div class="packages-box">
+                        <h4>Our Construction Packages</h4>
+
+                        <h5 class="package-group">Residential</h5>
+                        <div class="package-row">
+                            <span class="package-name"><span class="pkg-grade">A+</span><span>Quality (With finishing)</span></span>
+                            <strong>PKR 8,000 / Sq. Ft.</strong>
+                        </div>
+                        <div class="package-row">
+                            <span class="package-name"><span class="pkg-grade">A</span><span>Quality (With finishing)</span></span>
+                            <strong>PKR 7,000 / Sq. Ft.</strong>
+                        </div>
+
+                        <h5 class="package-group">Commercial Building</h5>
+                        <div class="package-row">
+                            <span class="package-name"><span class="pkg-grade">A+</span><span>Quality</span></span>
+                            <strong>PKR 10,000 / Sq. Ft.</strong>
+                        </div>
+                        <div class="package-row">
+                            <span class="package-name"><span class="pkg-grade">A</span><span>Quality</span></span>
+                            <strong>PKR 8,000 / Sq. Ft.</strong>
+                        </div>
+
+                        <p class="package-note">
+                            Final quotation will be provided after reviewing project requirements, drawings and specifications.
+                        </p>
+                    </div>
+
+                    <!-- ESTIMATED COST (filled automatically) -->
+
+                    <div class="estimate-box" id="estimateBox" hidden>
+                        <h4>Your Estimated Construction Cost</h4>
+                        <div id="estimateBody"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold form-submit" id="enquirySubmit">
+                        <i class="fa-brands fa-whatsapp"></i> Submit Inquiry
+                    </button>
+
+                    <p class="form-note">Our team will contact you to discuss your project and quotation.</p>
+
+                </form>
+
+                <div class="form-success" id="formSuccess" hidden>
+                    <h3>Thank you!</h3>
+                    <p>Your inquiry has been received. If WhatsApp did not open automatically, tap the button below.</p>
+                    <a href="#" id="waFallback" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                        <i class="fa-brands fa-whatsapp"></i> Open WhatsApp
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- AGREEMENT & TERMS -->
+
+            <div class="terms-card">
+                <span class="terms-label">AGREEMENT &amp; TERMS</span>
+                <h3>Your Project. Our Responsibility.</h3>
+                <ul class="terms-list">
+                    <li>Complete construction services by AIT Developers.</li>
+                    <li>A+ and A quality construction packages.</li>
+                    <li>Customized project quotation.</li>
+                    <li>Construction timeline mutually agreed upon.</li>
+                    <li>Payment schedule mutually finalized.</li>
+                    <li>Written agreement between client and AIT Developers before commencement.</li>
+                    <li>Professional project execution and management.</li>
+                </ul>
+                <p class="terms-end">We take care of your construction while you enjoy peace of mind.</p>
+            </div>
+
+            <p class="form-note" style="margin-top:25px;">
+                <a href="index.html#services">&larr; Back to Services</a>
+            </p>
+
+        </div>
+    </section>
+
+    <a href="tel:+923041449007" class="call-float" aria-label="Call us">
+       <i class="fa-solid fa-phone"></i>
+    </a>
+
+    <a href="https://wa.me/923041449007" target="_blank" rel="noopener noreferrer"
+       class="whatsapp-float" aria-label="Contact us on WhatsApp">
+       <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="construction-inquiry.js" defer></script>
+</body>
+</html>
